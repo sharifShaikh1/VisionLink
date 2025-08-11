@@ -1,0 +1,89 @@
+Processing job 82 of type translate
+Job 82 failed with error: Python script failed with code 1: Traceback (most recent call last):
+  File "E:\sharif\v1\VisioLink-AI\backend\process_translation.py", line 22, in <module>
+    process_translation(text, target_language)
+  File "E:\sharif\v1\VisioLink-AI\backend\process_translation.py", line 8, in process_translation
+    translator = pipeline("translation", model=f"Helsinki-NLP/opus-mt-en-{target_language}", device=device)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\pipelines\__init__.py", line 1008, in pipeline
+    framework, model = infer_framework_load_model(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\pipelines\base.py", line 332, in infer_framework_load_model
+    raise ValueError(
+ValueError: Could not load model Helsinki-NLP/opus-mt-en-fr with any of the following classes: (<class 'transformers.models.auto.modeling_auto.AutoModelForSeq2SeqLM'>, <class 'transformers.models.marian.modeling_marian.MarianMTModel'>). See the original errors:
+
+while loading with AutoModelForSeq2SeqLM, an error is thrown:
+Traceback (most recent call last):
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\pipelines\base.py", line 292, in infer_framework_load_model
+    model = model_class.from_pretrained(model, **kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\models\auto\auto_factory.py", line 600, in from_pretrained
+    return model_class.from_pretrained(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 316, in _wrapper
+    return func(*args, **kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 4977, in from_pretrained
+    config, torch_dtype, dtype_orig = _get_torch_dtype(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 1386, in _get_torch_dtype
+    state_dict = load_state_dict(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 561, in load_state_dict
+    check_torch_load_is_safe()
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\utils\import_utils.py", line 1622, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\pipelines\base.py", line 310, in infer_framework_load_model
+    model = model_class.from_pretrained(model, **fp32_kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\models\auto\auto_factory.py", line 600, in from_pretrained
+    return model_class.from_pretrained(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 316, in _wrapper
+    return func(*args, **kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 5061, in from_pretrained
+    ) = cls._load_pretrained_model(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 5327, in _load_pretrained_model
+    load_state_dict(checkpoint_files[0], map_location="meta", weights_only=weights_only).keys()
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 561, in load_state_dict
+    check_torch_load_is_safe()
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\utils\import_utils.py", line 1622, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
+
+while loading with MarianMTModel, an error is thrown:
+Traceback (most recent call last):
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\pipelines\base.py", line 292, in infer_framework_load_model
+    model = model_class.from_pretrained(model, **kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 316, in _wrapper
+    return func(*args, **kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 4977, in from_pretrained
+    config, torch_dtype, dtype_orig = _get_torch_dtype(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 1386, in _get_torch_dtype
+    state_dict = load_state_dict(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 561, in load_state_dict
+    check_torch_load_is_safe()
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\utils\import_utils.py", line 1622, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\pipelines\base.py", line 310, in infer_framework_load_model
+    model = model_class.from_pretrained(model, **fp32_kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 316, in _wrapper
+    return func(*args, **kwargs)
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 5061, in from_pretrained
+    ) = cls._load_pretrained_model(
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 5327, in _load_pretrained_model
+    load_state_dict(checkpoint_files[0], map_location="meta", weights_only=weights_only).keys()
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\modeling_utils.py", line 561, in load_state_dict
+    check_torch_load_is_safe()
+  File "E:\sharif\v1\VisioLink-AI\VisioLink\lib\site-packages\transformers\utils\import_utils.py", line 1622, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
+
+
+
+
